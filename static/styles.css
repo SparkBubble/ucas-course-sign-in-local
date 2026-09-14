@@ -134,7 +134,31 @@ a { color: var(--blue); }
   cursor: pointer;
 }
 .icon-button:hover { border-color: var(--line-strong); background: var(--surface-alt); }
+.icon-button:disabled { cursor: wait; opacity: .55; }
 .icon-button svg { width: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.shutdown-button:hover { color: var(--red); border-color: color-mix(in srgb, var(--red) 48%, var(--line)); background: var(--red-soft); }
+
+.shutdown-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+}
+.shutdown-dialog {
+  width: min(380px, 100%);
+  padding: 36px 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.shutdown-dialog svg { width: 38px; fill: none; stroke: var(--green); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.shutdown-dialog h2 { margin: 15px 0 6px; font-size: 20px; }
+.shutdown-dialog p { margin: 0; color: var(--muted); font-size: 13px; }
 
 .mode-switch {
   display: inline-flex;

@@ -396,6 +396,25 @@ async function copyUrl() {
   }
 }
 
+async function shutdownApp() {
+  if (!window.confirm("确定要退出程序并关闭本地服务吗？")) return;
+  const button = byId("shutdown-button");
+  button.disabled = true;
+  try {
+    await apiJson("/api/shutdown", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    });
+    resetQr();
+    document.title = "本地服务已关闭";
+    byId("shutdown-overlay").classList.remove("hidden");
+  } catch {
+    button.disabled = false;
+    window.alert("无法关闭本地服务，请重试或结束程序进程。");
+  }
+}
+
 async function tick() {
   if (!state.qrSource || !state.expireAt) {
     updateDirectSignAvailability();
@@ -416,6 +435,7 @@ async function tick() {
 
 function bindEvents() {
   byId("theme-toggle").addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+  byId("shutdown-button").addEventListener("click", () => void shutdownApp());
   byId("mode-query").addEventListener("click", () => setMode("query"));
   byId("mode-manual").addEventListener("click", () => setMode("manual"));
   byId("course-filter").addEventListener("input", renderCourses);

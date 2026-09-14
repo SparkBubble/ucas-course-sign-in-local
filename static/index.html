@@ -23,6 +23,9 @@
         <button id="theme-toggle" class="icon-button" type="button" aria-label="切换深浅色模式" title="切换深浅色模式">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
         </button>
+        <button id="shutdown-button" class="icon-button shutdown-button" type="button" aria-label="退出程序" title="退出程序">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v10M18.4 5.6a9 9 0 1 1-12.8 0"/></svg>
+        </button>
       </div>
     </header>
 
@@ -126,6 +129,13 @@
       <span>可依许可证再发布，本软件不提供任何担保</span>
       <a href="/THIRD_PARTY_NOTICES.txt" target="_blank">第三方声明</a>
     </footer>
+  </div>
+  <div id="shutdown-overlay" class="shutdown-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="shutdown-title">
+    <div class="shutdown-dialog">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v10M18.4 5.6a9 9 0 1 1-12.8 0"/></svg>
+      <h2 id="shutdown-title">本地服务已关闭</h2>
+      <p>现在可以安全关闭此页面。</p>
+    </div>
   </div>
 </body>
 </html>

@@ -92,6 +92,13 @@ class LocalServerTests(unittest.TestCase):
             self.assertIn(b"<svg", payload)
             self.assertIn(b"<path", payload)
 
+    def test_shutdown_endpoint_stops_server(self) -> None:
+        status, body = self.request_json("/api/shutdown", {})
+        self.assertEqual(status, 200)
+        self.assertEqual(body, {"success": True, "message": "本地服务已关闭"})
+        self.thread.join(timeout=2)
+        self.assertFalse(self.thread.is_alive())
+
     def test_query_endpoint(self) -> None:
         status, body = self.request_json(
             "/api/course-uuid/query",

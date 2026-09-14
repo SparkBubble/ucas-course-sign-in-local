@@ -4,6 +4,7 @@ import json
 import logging
 import mimetypes
 import re
+import threading
 import time
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -194,6 +195,11 @@ def create_handler(static_root: Path, client: UcasClient | None = None) -> type[
                     self._send_bytes(200, "image/svg+xml; charset=utf-8", make_qr_svg(text), api=True)
                 except (ValueError, OverflowError):
                     self._send_json(400, {"message": "二维码内容无法编码"})
+                return
+
+            if path == "/api/shutdown":
+                self._send_json(200, {"success": True, "message": "本地服务已关闭"})
+                threading.Thread(target=self.server.shutdown, daemon=True).start()
                 return
 
             credentials = self._credentials(body)
