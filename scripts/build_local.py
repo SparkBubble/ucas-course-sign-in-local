@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def artifact_name() -> str:
     system = {"Linux": "linux", "Windows": "windows", "Darwin": "macos"}.get(platform.system())
     if system is None:
-        raise RuntimeError(f"不支持的构建平台: {platform.system()}")
+        raise RuntimeError(f"Unsupported build platform: {platform.system()}")
     machine = platform.machine().lower().replace("amd64", "x86_64").replace("aarch64", "arm64")
     suffix = ".exe" if system == "windows" else ""
     return f"ucas-sign-in-{system}-{machine}{suffix}"
@@ -20,7 +20,7 @@ def artifact_name() -> str:
 
 def main() -> int:
     if not (ROOT / "static" / "index.html").is_file():
-        print("缺少 static/index.html。", file=sys.stderr)
+        print("Missing static/index.html.", file=sys.stderr)
         return 1
 
     name = artifact_name()
@@ -39,7 +39,7 @@ def main() -> int:
     ]
     print("+", " ".join(command), flush=True)
     subprocess.run(command, cwd=ROOT, check=True)
-    print(f"可执行文件已生成: {ROOT / 'dist' / name}")
+    print(f"Executable created: {ROOT / 'dist' / name}")
     return 0
 
 
