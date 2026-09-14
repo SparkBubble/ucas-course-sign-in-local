@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef3f8">
+  <title>UCAS Course Sign in</title>
+  <meta name="description" content="在本机查询 UCAS 课程、签到并生成动态二维码">
+  <link rel="icon" href="/ucas.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <img class="brand-mark" src="/ucas.svg" alt="中国科学院大学">
+        <div><h1>UCAS Course Sign in</h1><p>本地课程查询与签到工具</p></div>
+      </div>
+      <div class="header-actions">
+        <span class="local-badge"><span class="status-dot"></span>仅在本机运行</span>
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="切换深浅色模式" title="切换深浅色模式">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mode-switch" aria-label="功能模式">
+      <button id="mode-query" class="mode-button active" type="button" aria-pressed="true">查询课程</button>
+      <button id="mode-manual" class="mode-button" type="button" aria-pressed="false">手动生成</button>
+    </nav>
+
+    <main id="main-content">
+      <section id="query-view" class="workspace" aria-labelledby="query-title">
+        <form id="query-form" class="panel form-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">LOCAL SESSION</p><h2 id="query-title">查询课程</h2></div>
+            <svg class="section-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 2v3M16 2v3M3 9h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
+          </div>
+          <div class="form-fields">
+            <label>学号<input id="username" name="username" autocomplete="username" spellcheck="false" required maxlength="40"></label>
+            <label>密码<input id="password" name="password" type="password" autocomplete="current-password" required maxlength="80"></label>
+            <label>日期<input id="course-date" name="date" type="date" required></label>
+          </div>
+          <button id="query-submit" class="button primary wide" type="submit">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>查询课程</span>
+          </button>
+          <p id="query-status" class="status-banner neutral" role="status" aria-live="polite">输入凭据和日期后查询课程</p>
+          <p class="privacy-note">凭据仅发送到本机服务，并在请求完成后释放。</p>
+        </form>
+
+        <div class="content-column">
+          <section class="panel courses-panel" aria-labelledby="courses-title">
+            <div class="panel-heading courses-heading">
+              <div><p class="eyebrow">TODAY'S SCHEDULE</p><h2 id="courses-title">课程列表 <span id="course-count" class="count-badge">0</span></h2></div>
+              <label id="filter-wrap" class="filter-wrap hidden">
+                <span class="sr-only">筛选课程</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <input id="course-filter" placeholder="课程或教师">
+              </label>
+            </div>
+            <div id="course-list" class="course-list" aria-live="polite">
+              <div class="empty-state"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 2v6M16 2v6M4 10h16"/></svg><p>暂无课程数据</p></div>
+            </div>
+          </section>
+
+          <section id="query-qr-panel" class="panel qr-panel" aria-labelledby="query-qr-title">
+            <div class="panel-heading">
+              <div><p class="eyebrow">SIGN-IN CODE</p><h2 id="query-qr-title">签到码</h2></div>
+              <span id="query-countdown" class="countdown">--</span>
+            </div>
+            <div id="query-qr-empty" class="empty-state compact"><p>选择课程后生成签到码</p></div>
+            <div id="query-qr-content" class="qr-content hidden">
+              <img id="query-qr-image" class="qr-image" alt="课程签到二维码">
+              <div class="qr-details">
+                <p id="query-course-name" class="qr-course-name"></p>
+                <p id="query-sign-url" class="sign-url"></p>
+                <div class="button-row">
+                  <button id="direct-sign" class="button primary" type="button">点击签到</button>
+                  <button id="query-download" class="button secondary" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>下载</button>
+                  <button id="query-copy" class="button quiet" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>复制</button>
+                </div>
+                <p id="action-status" class="status-banner neutral" role="status" aria-live="polite">等待生成签到码</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="manual-view" class="workspace hidden" aria-labelledby="manual-title">
+        <form id="manual-form" class="panel form-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">MANUAL MODE</p><h2 id="manual-title">手动生成</h2></div>
+            <svg class="section-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 9h2v2H7zM15 9h2v2h-2zM7 15h10"/></svg>
+          </div>
+          <label>课程 ID / UUID<input id="manual-identifier" autocomplete="off" spellcheck="false" placeholder="1234567 或 32 位 UUID" required></label>
+          <button id="manual-submit" class="button primary wide" type="submit">生成签到码</button>
+          <p id="manual-status" class="status-banner neutral" role="status" aria-live="polite">输入课程标识后生成</p>
+        </form>
+
+        <section id="manual-qr-panel" class="panel qr-panel" aria-labelledby="manual-qr-title">
+          <div class="panel-heading">
+            <div><p class="eyebrow">SIGN-IN CODE</p><h2 id="manual-qr-title">签到码</h2></div>
+            <span id="manual-countdown" class="countdown">--</span>
+          </div>
+          <div id="manual-qr-empty" class="empty-state"><p>尚未生成二维码</p></div>
+          <div id="manual-qr-content" class="qr-content hidden">
+            <img id="manual-qr-image" class="qr-image" alt="手动生成的签到二维码">
+            <div class="qr-details">
+              <p id="manual-sign-url" class="sign-url"></p>
+              <div class="button-row">
+                <button id="manual-download" class="button secondary" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>下载</button>
+                <button id="manual-copy" class="button quiet" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>复制</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <span>基于原 UCAS Course Sign in 项目修改</span>
+      <a href="https://github.com/lccipher/UCAS-Course-Sign-in" target="_blank" rel="noreferrer">上游源码</a>
+      <a href="/LICENSE.txt" target="_blank">AGPL-3.0</a>
+      <span>可依许可证再发布，本软件不提供任何担保</span>
+      <a href="/THIRD_PARTY_NOTICES.txt" target="_blank">第三方声明</a>
+    </footer>
+  </div>
+</body>
+</html>

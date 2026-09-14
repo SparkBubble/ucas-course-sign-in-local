@@ -1,5 +1,7 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# Repository agent guide
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+- The application is Python 3.10+ with a dependency-free browser frontend in `static/`.
+- Do not add a Node.js build step unless the maintainers explicitly approve it.
+- Run `python -m unittest discover -s tests -v` before submitting changes.
+- Build the native executable with `python scripts/build_local.py`.
+- Never commit credentials, sessions, course identifiers, or other personal data.
