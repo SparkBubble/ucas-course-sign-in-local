@@ -2,6 +2,8 @@
 
 UCAS 课程查询、直接签到与动态二维码生成工具。程序作为单个本地可执行文件运行，自动打开浏览器；不需要安装 Python、Node.js 或 npm。
 
+项目源码：[SparkBubble/ucas-course-sign-in-local](https://github.com/SparkBubble/ucas-course-sign-in-local)
+
 > [!CAUTION]
 > 本项目仅供学习与技术交流。请遵守学校规定，不要将其用于代签、商业用途或其他违规行为。
 
@@ -18,7 +20,7 @@ UCAS 课程查询、直接签到与动态二维码生成工具。程序作为单
 
 ## 下载与运行
 
-从 GitHub Releases 下载对应文件：
+从 [GitHub Releases](https://github.com/SparkBubble/ucas-course-sign-in-local/releases) 下载对应文件：
 
 | 系统 | Release 文件 |
 | --- | --- |
