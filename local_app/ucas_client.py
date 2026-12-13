@@ -3,11 +3,14 @@ from __future__ import annotations
 import json
 import random
 import socket
+import ssl
 from dataclasses import dataclass
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+
+import certifi
 
 
 LOGIN_URL = "https://iclass.ucas.edu.cn:8181/app/user/login.action"
@@ -53,7 +56,8 @@ class UcasClient:
     ) -> dict[str, Any]:
         request = Request(url, data=data, headers=headers or {}, method=method)
         try:
-            with urlopen(request, timeout=timeout or self.timeout) as response:
+            context = ssl.create_default_context(cafile=certifi.where())
+            with urlopen(request, timeout=timeout or self.timeout, context=context) as response:
                 payload = response.read()
         except HTTPError as error:
             error.close()
